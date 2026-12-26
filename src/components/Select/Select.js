@@ -5,6 +5,11 @@ import { COLORS } from '../../constants';
 import Icon from '../Icon';
 import { getDisplayedValue } from './Select.helpers';
 
+const SelectWrapper = styled.div`
+  position: relative;
+  width: fit-content;
+`;
+
 const StyledSelect = styled.select`
   background-color: ${COLORS.transparentGray15};
   border-radius: 8px;
@@ -18,7 +23,7 @@ const StyledSelect = styled.select`
   appearance: none;
   position: relative;
   padding: 12px 32px 12px 16px;
-  &:hover{
+  ${SelectWrapper}:hover & {
     color: ${COLORS.black};
   }
 `;
@@ -31,17 +36,8 @@ const StyledChevron = styled(Icon)`
   right: 10px;
   color: ${COLORS.gray700};
   pointer-events: none;
-  &:hover {
+  ${SelectWrapper}:hover & {
     color: ${COLORS.black};
-  }
-`;
-
-const SelectWrapper = styled.div`
-  position: relative;
-  width: fit-content;
-  &:hover ${StyledChevron},
-  &:hover ${StyledSelect} {
-    color: ${COLORS.black}
   }
 `;
 
