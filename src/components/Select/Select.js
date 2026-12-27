@@ -5,9 +5,25 @@ import { COLORS } from '../../constants';
 import Icon from '../Icon';
 import { getDisplayedValue } from './Select.helpers';
 
+const NSelect = styled.select`
+  opacity: 0;
+  position: absolute;
+  top:0;
+  left:0;
+  height: 100%;
+  width: 100%;
+  appearance: none;
+`;
+
 const SelectWrapper = styled.div`
   position: relative;
   width: fit-content;
+  &:focus-within {
+  // & + ${NSelect}:focus {
+  // ${NSelect}:focus & {
+    outline: 1px dotted #212121;
+    outline: 5px auto -webkit-focus-ring-color;
+  }
 `;
 
 const StyledSelect = styled.div`
@@ -48,17 +64,7 @@ const Select = ({ label, value, onChange, children }) => {
     <SelectWrapper>
       <StyledChevron id="chevron-down" size={16} />
       <StyledSelect>{displayedValue}</StyledSelect>
-      <select value={value} onChange={onChange}
-      style={{
-        'opacity': 0,
-        'position': 'absolute',
-        'top':0,
-        'left':0,
-        'height': '100%',
-        'width': '100%',
-        'appearance': 'none'
-      }}
-      >{children}</select>
+      <NSelect value={value} onChange={onChange}>{children}</NSelect>
     </SelectWrapper>
   );
 };
