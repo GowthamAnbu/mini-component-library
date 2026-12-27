@@ -10,7 +10,7 @@ const SelectWrapper = styled.div`
   width: fit-content;
 `;
 
-const StyledSelect = styled.select`
+const StyledSelect = styled.div`
   background-color: ${COLORS.transparentGray15};
   border-radius: 8px;
   color: ${COLORS.gray700};
@@ -20,7 +20,6 @@ const StyledSelect = styled.select`
   line-height: 1; /* Equivalent to 100% (16px) */
   letter-spacing: 0; /* 0% is not a valid unit in CSS */
   border: 0px;
-  appearance: none;
   position: relative;
   padding: 12px 32px 12px 16px;
   ${SelectWrapper}:hover & {
@@ -48,10 +47,18 @@ const Select = ({ label, value, onChange, children }) => {
   return (
     <SelectWrapper>
       <StyledChevron id="chevron-down" size={16} />
-      <StyledSelect value={value} onChange={onChange}
-      >
-        {children}
-      </StyledSelect>
+      <StyledSelect>{displayedValue}</StyledSelect>
+      <select value={value} onChange={onChange}
+      style={{
+        'opacity': 0,
+        'position': 'absolute',
+        'top':0,
+        'left':0,
+        'height': '100%',
+        'width': '100%',
+        'appearance': 'none'
+      }}
+      >{children}</select>
     </SelectWrapper>
   );
 };
